@@ -4,7 +4,7 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 ***
 
-**End Point URL**: / /activity/close_announcement/<Token>/<Announcement ID>
+**End Point URL**: / /activity/close_announcement/**Token**/**Announcement ID**
 
 **Method**: GET
 
@@ -14,7 +14,7 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 ***
 
-**End Point URL**: /activity/comment/<Token>/<ActivityID>
+**End Point URL**: /activity/comment/**Token**/**ActivityID**
 
 **Method**: POST
 
@@ -26,7 +26,7 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 ***
 
-**End Point URL**: /activity/detail/<Token>/<RefID>/<ActivityType>
+**End Point URL**: /activity/detail/**Token**/**RefID**/**ActivityType**
 
 **Method** GET
 
@@ -36,17 +36,17 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 ***
 
-**End Point URL**: /activity/get_activities/<Token>/<ActivityType>/<Tab>/-1/<Gender>/<MinAge>/<MaxAge>/<ActivityID/0
+**End Point URL**: /activity/get_activities/**Token**/**ActivityType**/**Tab**/-1/**Gender**/**MinAge**/**MaxAge**/**ActivityID/0
 
 **Method** GET
 
 **Description** Get feed details
 
-**Comments**: <Tab> has to do with the tab at the top (Popular/Feed/Favorite/Following) and usually between 0-4. Gender is 0-2 with 0 being both.
+**Comments**: **Tab** has to do with the tab at the top (Popular/Feed/Favorite/Following) and usually between 0-4. Gender is 0-2 with 0 being both.
 
 ***
 
-**End Point URL**: /activity/like/<Token>/<RefID>/<ActivityType>
+**End Point URL**: /activity/like/**Token**/**RefID**/**ActivityType**
 
 **Method** GET
 
