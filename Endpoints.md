@@ -22,7 +22,7 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Variables**:
 
- *Name="Content" -> Value="test"
+ * Name="Content" -> Value="test"
 
 **Response Values** Avatar, BirthDate, CheckinStatus, Content, CreatedDate, FacebookID, ID, NeighbourhoodID, NeighbourhoodName, PlaceID, PlaceName, UserID, Username
 
@@ -121,7 +121,7 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Method** GET
 
-***Description** Follows and unfollows a user
+**Description** Follows and unfollows a user
 
 ***
 
@@ -189,7 +189,7 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **End Point URL**: /user/list_intent
 
-**Method* GET
+**Method** GET
 
 **Description** List of intents when registering a new account
 
@@ -209,13 +209,14 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Description** User login using Username/Password
 
-**Variables*
-*Name="UserName" -> Value="username"
-*Name="Password" -> Value="md5_password"
+**Variables**
+
+ * Name="UserName" -> Value="username"
+ * Name="Password" -> Value="md5_password"
 
 **Response Values**About, AllowAnomotionNotice, AllowChatNotice, AllowFollowNotice, AllowLikeActivityNotice, AllowRevealNotice, AllowSendGiftNotice, Avatar, BirthDate, Code, CoverPicture, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, ListIntent, ProfileStatus, Tags, Token, UserID, UserName
 
-**Comment* The password has to be hashed with MD5 encryption.
+**Comment** The password has to be hashed with MD5 encryption.
 
 ***
 
@@ -226,9 +227,10 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 **Description** Login With Facebook 
 
 **Variables**
-*Name="FacebookID" -> Value="FbID"
-*Name="FbAccessToken" - > Value="CA_Token"
-*Name="Email" - > Value="email@email.com"
+
+ * Name="FacebookID" -> Value="FbID"
+ * Name="FbAccessToken" - > Value="CA_Token"
+ * Name="Email" - > Value="email@email.com"
 
 **Response Values** About, AllowAnomotionNotice, AllowChatNotice, AllowFollowNotice, AllowLikeActivityNotice, AllowRevealNotice, AllowSendGiftNotice, Avatar, BirthDate, Code, CoverPicture, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, ListIntent, ProfileStatus, Tags, Token, UserID, UserName
 
@@ -251,19 +253,20 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 **Description** Register User
 
 **Variables**
-*Name="Email" -> Value="email@email.com"
-*Name="Password" -> Value="md5_password"
-*Name="UserName" -> Value="username"
-*Name="BirthDate" -> Value="1986-01-07"
-*Name="Gender" -> Value="1"
-*Name="Tags" -> Value="stuff"
-*Name="IntentIDs" -> Value="1,5"
-*Name="Photo" -> Value="crop_cau_male_5.png"
-*Name="FullPhoto" -> Value="cau_male_5.png"
+
+ * Name="Email" -> Value="email@email.com"
+ * Name="Password" -> Value="md5_password"
+ * Name="UserName" -> Value="username"
+ * Name="BirthDate" -> Value="1986-01-07"
+ * Name="Gender" -> Value="1"
+ * Name="Tags" -> Value="stuff"
+ * Name="IntentIDs" -> Value="1,5"
+ * Name="Photo" -> Value="crop_cau_male_5.png"
+ * Name="FullPhoto" -> Value="cau_male_5.png"
 
 **Response Values** Avatar, BirthDate, code, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, IntentIDs, Photo, Token, UserID, UserName
 
-**Comments* Registering with Username requires Username value, Registering with FB requires FacebookID
+**Comments** Registering with Username requires Username value, Registering with FB requires FacebookID
 
 ***
 
@@ -274,11 +277,12 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 **Description** Searches a user
 
 **Variables**
-*Name="Keyword" -> Value="username"
-*Name="IsSearchTag" -> Value="0"
-*Name="City" -> Value="Edmonton"
-*Name="State" -> Value="AB"
-*Name="Country" -> Value"Canada"
+
+ * Name="Keyword" -> Value="username"
+ * Name="IsSearchTag" -> Value="0"
+ * Name="City" -> Value="Edmonton"
+ * Name="State" -> Value="AB"
+ * Name="Country" -> Value"Canada"
 
 **Response Values** Avatar, BirthDate, Distance, Email, FacebookID, Gender, IsBlock, IsBlockTarget, IsFavorite, IsOnline, Lat, Lon, NeighborhoodID, NeighborhoodName, PlaceID, PlaceName, ProfileStatus, Status, Tags, UserID, UserName
 
@@ -286,13 +290,22 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **End Point URL**: /user/update/**Token**
 
-**Method* POST
+**Method** POST
 
 **Description** Update Profile
 
 **Variables**
-BirthDate="1981-01-07", Gender="1", Tags="Random,more,", Photo="http://anomo-sandbox.s3.amazonaws.com/Upload/crop_cau_male_5.png", CoverPhoto="http://anomo-sandbox.s3.amazonaws.com/Upload/conver_picture_bg.png", IntentIDs="1", Photo="crop_cau_male_5.png", AboutMe="something"
-Avatar, BirthDate, Distance, Email, FacebookID, Gender, IsBlock, IsBlockTarget, IsFavorite, IsOnline, Lat, Lon, NeighborhoodID, NeighborhoodName, PlaceID, PlaceName, ProfileStatus, Status, Tags, UserID, UserName
+
+ * Name="BirthDate" -> Value="1981-01-07"
+ * Name="Gender" -> Value="1"
+ * Name="Tags" -> Value="Random,more,"
+ * Name="Photo" -> Value="crop_cau_male_5.png"
+ * Name="CoverPhoto" -> "conver_picture_bg.png"
+ * Name="IntentIDs" -> Value="1"
+ * Name="FullPhoto" -> Value="cau_male_5.png"
+ * Name="AboutMe" -> Value="something"
+
+**Response Values** Avatar, BirthDate, Distance, Email, FacebookID, Gender, IsBlock, IsBlockTarget, IsFavorite, IsOnline, Lat, Lon, NeighborhoodID, NeighborhoodName, PlaceID, PlaceName, ProfileStatus, Status, Tags, UserID, UserName
 
 ***
 
@@ -303,7 +316,14 @@ Avatar, BirthDate, Distance, Email, FacebookID, Gender, IsBlock, IsBlockTarget, 
 **Description** Update Privacy Settings
 
 **Variables**
-AllowSendGiftNotice="0", AllowRevealNotice="0", AllowChatNotice="0", AllowAnomotionNotice="0", AllowCommentActivityNotice="0", AllowLikeActivityNotice="0", AllowFollowNotice="0"
+
+ * Name="AllowSendGiftNotice" -> Value="0"
+ * Name="AllowRevealNotice" -> Value="0"
+ * Name="AllowChatNotice" -> Value="0"
+ * Name="AllowAnomotionNotice" -> Value="0"
+ * Name="AllowCommentActivityNotice" -> Value="0"
+ * Name="AllowLikeActivityNotice" -> Value="0"
+ * Name="AllowFollowNotice" -> Value="0"
 
 ***
 
@@ -314,4 +334,9 @@ AllowSendGiftNotice="0", AllowRevealNotice="0", AllowChatNotice="0", AllowAnomot
 **Description** Update Location
 
 **Variables**
-Cit="Edmonton", State="AB", Country="Canada"
+
+ * Name="City" -> Value="Edmonton"
+ * Name="State" -> Value ="AB"
+ * Name="Country" -> Value="Canada"
+
+**Comments** You can set the Lan and Lon to just about anything you want as that only affects where you're listed when you come up in the user find search. What shows up in the client is the City value. So you can set your location right next to someone and change your city value to something like "Right Next To You" if you wanted.
