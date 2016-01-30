@@ -1,10 +1,10 @@
-Ok I'm adding some api endpoints in a really sloppy notation that i worked off in an email when i first started working on this. most of the queries are post requests. some are gets. you can figure it out probably. ifyou cant search the repositories for how i implemented it. 
+Ok I'm adding some api endpoints in a really sloppy notation that i worked off in an email when i first started working on this. most of the queries are post requests. some are gets. you can figure it out probably. if you cant search the repositories for how i implemented it. 
 
-*note: version number is based on the build. v208 is the oldest to currently still function.
+*note: version number is based on the build. v208 is the oldest to currently still function. These were all from v2 and probably outdated but the last list I had. Some of implementations in the code are way more detailed than these details.
 
 ***
 
-**End Point URL**: / /activity/close_announcement/**Token**/**Announcement ID**
+**End Point URL**: /activity/close_announcement/**Token**/**Announcement ID**
 
 **Method**: GET
 
@@ -20,7 +20,9 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Description**: This is the Comment end point that allows you to comment.
 
-**Variables**: *** *Name="Content" -> Value="test"
+**Variables**:
+
+ *Name="Content" -> Value="test"
 
 **Response Values** Avatar, BirthDate, CheckinStatus, Content, CreatedDate, FacebookID, ID, NeighbourhoodID, NeighbourhoodName, PlaceID, PlaceName, UserID, Username
 
@@ -36,7 +38,7 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 ***
 
-**End Point URL**: /activity/get_activities/**Token**/**ActivityType**/**Tab**/-1/**Gender**/**MinAge**/**MaxAge**/**ActivityID/0
+**End Point URL**: /activity/get_activities/**Token**/**ActivityType**/**Tab**/-1/**Gender**/**MinAge**/**MaxAge**/**ActivityID**/0
 
 **Method** GET
 
@@ -56,29 +58,64 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 ***
 
-**End Point URL**: /anomotion/random_anomo/BYD2K3KM4PFB4CEU2HXY
-Random Game
+**End Point URL**: /anomotion/random_anomo/**Token**
 
-**End Point URL**: /anomotion/request_single_game/BYD2K3KM4PFB4CEU2HXY/1500/-1
-Single User Game
-AnomotionID, Avatar, BirthDate, Code, CoverPicture, Credits, FacebookID, NeighbourhoodID, NeighbourhoodName, TargetUserID, TargetUserName
+**Method** GET
 
-**End Point URL**: /flag/add/XE9STLY6UTRWEENWLYO1/1500
-Flag Post
+**Desciption** Starts a random Game
 
-**End Point URL**: /push_notification/get_notification_history/7YEVOARGMEKWND5B4F3W/1/1
-Notification Numbers
+**Comment** I didn't really explore much with the games so this may have changed in current versions
 
-**End Point URL**: /user/block_user/YW5AFCQOTRYSGK3BOBZN/34240
-Block User
+***
 
-**End Point URL**: /user/check_app_version/2.0/android
-Check Version
+**End Point URL**: /anomotion/request_single_game/**Token**/**GameID**/-1
+
+**Method** GET
+
+**Description** Calls up a single User Game details between two users
+
+**Response Values** AnomotionID, Avatar, BirthDate, Code, CoverPicture, Credits, FacebookID, NeighbourhoodID, NeighbourhoodName, TargetUserID, TargetUserName
+
+***
+
+**End Point URL**: /flag/add/**Token**/**ActivityID**
+
+**Method** GET
+
+**Description** Flag Post
+
+**Comment** There's more details in the flag method I implemented but too lazy to add here.
+
+***
+
+**End Point URL**: /push_notification/get_notification_history/**Token**/1/1
+
+**Method** GET
+
+**Description** Gets the notification list
+
+***
+
+**End Point URL**: /user/block_user/**Token**/**UserID**
+
+**Method** GET
+
+**Description** Blocks and Unblocks a user.
+
+***
 
 **End Point URL**: /user/check_username_or_email_is_existed
-Check If Email Exists
-Username="username"
-Email="email@email.com"
+
+**Method** POST
+
+**Description** Check if email exists in the database.
+
+**Variables**: 
+
+* Name="Username" -> Value="TestUsername"
+* Name="Email" -> Value = "email@email.com"
+
+***
 
 **End Point URL**: /user/follow/YW5AFCQOTRYSGK3BOBZN/1500
 Follow User
