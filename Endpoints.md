@@ -3,13 +3,19 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 *note: version number is based on the build. v208 is the oldest to currently still function.
 
 **End Point URL**: /activity/close_announcement/<Token>/<Announcement ID>
+
 **Method**: GET
+
 **Description**:This acknowledges the Announcements they used to display at the top of the feed.
+
 **Response** Code=Ok
 
 **End Point URL**:activity/comment/<Token>/<ActivityID>
+
 **Method**: POST
+
 **Description**: This is the Comment end point that allows you to comment.
+
 **Variables**: *** *Name="Content" -> Value="test"
 Avatar, BirthDate, CheckinStatus, Content, CreatedDate, FacebookID, ID, NeighbourhoodID, NeighbourhoodName, PlaceID, PlaceName, UserID, Username
 
