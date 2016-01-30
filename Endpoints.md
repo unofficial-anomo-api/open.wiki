@@ -1,6 +1,6 @@
-Ok I'm adding some api endpoints in a really sloppy notation that i worked off in an email when i first started working on this. most of the queries are post requests. some are gets. you can figure it out probably. if you cant search the repositories for how i implemented it. 
+Ok I'm adding some api endpoints in a really sloppy notation that i worked off in an email when i first started working on this. most of the queries are post requests. some are gets. you can figure it out probably. if you cant search the repositories for how i implemented it. i get lazy part way through and stop including response values. I also don't mention if there's nested arrays of values in this but those should be obvious once you get used to data.
 
-*note: version number is based on the build. v208 is the oldest to currently still function. These were all from v2 and probably outdated but the last list I had. Some of implementations in the code are way more detailed than these details.
+*note: version number is based on the build. v208 is the oldest that still works. These were all from v2 and probably outdated but the last list I had. Some of implementations in the code are way more detailed than these details.
 
 ***
 
@@ -21,7 +21,7 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 **Description**: This is the Comment end point that allows you to comment.
 
 **Variables**:
-****
+
  *Name="Content" -> Value="test"
 
 **Response Values** Avatar, BirthDate, CheckinStatus, Content, CreatedDate, FacebookID, ID, NeighbourhoodID, NeighbourhoodName, PlaceID, PlaceName, UserID, Username
@@ -117,75 +117,201 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 ***
 
-**End Point URL**: /user/follow/YW5AFCQOTRYSGK3BOBZN/1500
-Follow User
+**End Point URL**: /user/follow/**Token**/**UserID**
 
-**End Point URL**: /user/get_blocked_users/YW5AFCQOTRYSGK3BOBZN/34285
-Get Blocked User List
+**Method** GET
 
-**End Point URL**: /user/get_list_follower//BYD2K3KM4PFB4CEU2HXY/14/1
-Get Followers List
+***Description** Follows and unfollows a user
 
-**End Point URL**: /user/get_list_following//BYD2K3KM4PFB4CEU2HXY/14/1
-GEt Following List
+***
 
-**End Point URL**: /user/get_user_info/BYD2K3KM4PFB4CEU2HXY/14
-Get User Info
-AboutMe, Avatar, BirthDate, CoverPhoto, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, IsFavorite, IsReported, ListIntent, NeighborhoodID, NeighborhoodName, NumberOfFollowers, NumberOfFollowing, ProfileStatus, Tags, UserID, UserName
+**End Point URL**: /user/get_blocked_users/**Token**/**UserID**
 
-**End Point URL**: /user/get_user_post/BYD2K3KM4PFB4CEU2HXY/14/1
-Get User Posts
-ActivityType, ActivityID, Avatar, BirthDate, CheckinPlaceID, CheckinPlaceName, CheckinStatus, Comment, CreatedDate, FacebookID, FromUserID, FromUserName, Gender, GiftReceiverID, GiftReceiverName, Image, IsBlock, IsBlockTarget, IsComment, IsValid, IsLike, IsReported, IsStopReceiveNotify, LastUpdate, Lat, Like, Lon, Message, NeighborhoodID, NeighborhoodName, OriginalDate, OwnerID, OwnerName, PlaceAddress, PlaceIcon, PlaceID, PlaceName, RefID, Type
+**Method** GET
+
+**Description** Returns the list of blocked users. It used to let you check other peoples lists but I'm pretty sure that it only lets you check the UserID associated to the token used now.
+
+***
+
+**End Point URL**: /user/get_list_follower/**Token**/**UserID**/1
+
+**Method** GET
+
+**Description** Get Followers List for the given UserID
+
+***
+
+**End Point URL**: /user/get_list_following/**Token**/**UserID**/1
+
+**Method** GET
+
+**Description** Get Following List for the given UserID
+
+***
+
+**End Point URL**: /user/get_user_info/**Token**/**UserID**
+
+**Method** GET
+
+**Description** Get User Info
+
+**Response Values** AboutMe, Avatar, BirthDate, CoverPhoto, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, IsFavorite, IsReported, ListIntent, NeighborhoodID, NeighborhoodName, NumberOfFollowers, NumberOfFollowing, ProfileStatus, Tags, UserID, UserName
+
+**Comment** FaceBookID used to return the actual Facebook ID for the user if it was set. They changed it to a Boolean value after I pointed out that the client only checks whether there's a variable in this field when deciding whether to display the Facebook icon next to their name. They've also added a whole bunch of other values for things like whether the user is an admin or a sponsor and other random things. 
+
+***
+
+**End Point URL**: /user/get_user_post/**Token**/**UserID**/1
+
+**Method** GET
+
+**Description** Get Users Posts
+
+**Response Values** ActivityType, ActivityID, Avatar, BirthDate, CheckinPlaceID, CheckinPlaceName, CheckinStatus, Comment, CreatedDate, FacebookID, FromUserID, FromUserName, Gender, GiftReceiverID, GiftReceiverName, Image, IsBlock, IsBlockTarget, IsComment, IsValid, IsLike, IsReported, IsStopReceiveNotify, LastUpdate, Lat, Like, Lon, Message, NeighborhoodID, NeighborhoodName, OriginalDate, OwnerID, OwnerName, PlaceAddress, PlaceIcon, PlaceID, PlaceName, RefID, Type
+
+***
 
 **End Point URL**: /user/list_avatar/1
-List Male Avatars
+
+**Method** GET
+
+**Description** List Male Avatars.
+
+***
 
 **End Point URL**: /user/list_avatar/2
-List Female Avatars
+
+**Method** GET
+
+**Description** List Female Avatars
+
+***
 
 **End Point URL**: /user/list_intent
-List Intent
+
+**Method* GET
+
+**Description** List of intents when registering a new account
+
+***
 
 **End Point URL**: /user/list_interests
-List Interests
+
+**Method** GET
+
+**Description** List of interests when registering a new account
+
+***
 
 **End Point URL**: /user/login/
-User Login
-Username="username", Password="md5_password"
-About, AllowAnomotionNotice, AllowChatNotice, AllowFollowNotice, AllowLikeActivityNotice, AllowRevealNotice, AllowSendGiftNotice, Avatar, BirthDate, Code, CoverPicture, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, ListIntent, ProfileStatus, Tags, Token, UserID, UserName
+
+**Method** POST
+
+**Description** User login using Username/Password
+
+**Variables*
+*Name="UserName" -> Value="username"
+*Name="Password" -> Value="md5_password"
+
+**Response Values**About, AllowAnomotionNotice, AllowChatNotice, AllowFollowNotice, AllowLikeActivityNotice, AllowRevealNotice, AllowSendGiftNotice, Avatar, BirthDate, Code, CoverPicture, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, ListIntent, ProfileStatus, Tags, Token, UserID, UserName
+
+**Comment* The password has to be hashed with MD5 encryption.
+
+***
 
 **End Point URL**: /user/login_with_fb/
-Login With FB
-FacebookID="FbID", FbAccessToken="CA_Token", Email="email@email.com"
-About, AllowAnomotionNotice, AllowChatNotice, AllowFollowNotice, AllowLikeActivityNotice, AllowRevealNotice, AllowSendGiftNotice, Avatar, BirthDate, Code, CoverPicture, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, ListIntent, ProfileStatus, Tags, Token, UserID, UserName
 
-**End Point URL**: /user/logout/7YEVOARGMEKWND5B4F3W/34285
-Logout User
+**Method** POST
+
+**Description** Login With Facebook 
+
+**Variables**
+*Name="FacebookID" -> Value="FbID"
+*Name="FbAccessToken" - > Value="CA_Token"
+*Name="Email" - > Value="email@email.com"
+
+**Response Values** About, AllowAnomotionNotice, AllowChatNotice, AllowFollowNotice, AllowLikeActivityNotice, AllowRevealNotice, AllowSendGiftNotice, Avatar, BirthDate, Code, CoverPicture, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, ListIntent, ProfileStatus, Tags, Token, UserID, UserName
+
+**Comments** I used oneall.com to do the logging in process for me and just grabbed the values I needed from that login process. The Facebook api docs weren't clear where the FbAccessToken could be found so that's why I used OneAll. None of these values are unique to the Anomo app itself so anyone can follow the instructions from OneAll to access info from logged in Facebook users. When you sign in it takes the token and logs you into which ever account the FacebookID matches for.
+
+***
+
+**End Point URL**: /user/logout/**Token**/**UserID**
+
+**Method** GET
+
+**Description** Logout the userid and token pair out and invalidate the token.
+
+***
 
 **End Point URL**: /user/register
-Register User
-Email="email@email.com", Password="md5_password", UserName="user_name", BirthDate="1986-01-07", Gender="1", Tags="stuff", IntentIDs="1,5", Photo="crop_cau_male_5.png"
-Avatar, BirthDate, code, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, IntentIDs, Photo, Token, UserID, UserName
-Registering with Username requires Username value, Registering with FB requires FacebookID
 
-**End Point URL**: /user/register_device/YW5AFCQOTRYSGK3BOBZN
-Device Registration
-DeviceID="ID", Platform="android"
+**Method** POST
 
-**End Point URL**: /user/search_user/BYD2K3KM4PFB4CEU2HXY/34283/53.4630275/-113.4410933/1/0/0/0
-Search User
-Keyword="", IsSearchTag="0", City="Edmonton", State="AB", Country="Canada"
+**Description** Register User
+
+**Variables**
+*Name="Email" -> Value="email@email.com"
+*Name="Password" -> Value="md5_password"
+*Name="UserName" -> Value="username"
+*Name="BirthDate" -> Value="1986-01-07"
+*Name="Gender" -> Value="1"
+*Name="Tags" -> Value="stuff"
+*Name="IntentIDs" -> Value="1,5"
+*Name="Photo" -> Value="crop_cau_male_5.png"
+*Name="FullPhoto" -> Value="cau_male_5.png"
+
+**Response Values** Avatar, BirthDate, code, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, IntentIDs, Photo, Token, UserID, UserName
+
+**Comments* Registering with Username requires Username value, Registering with FB requires FacebookID
+
+***
+
+**End Point URL**: /user/search_user/**Token**/**UserID/**Lat**/**Lon**/1/0/0/0
+
+**Method** POST
+
+**Description** Searches a user
+
+**Variables**
+*Name="Keyword" -> Value="username"
+*Name="IsSearchTag" -> Value="0"
+*Name="City" -> Value="Edmonton"
+*Name="State" -> Value="AB"
+*Name="Country" -> Value"Canada"
+
+**Response Values** Avatar, BirthDate, Distance, Email, FacebookID, Gender, IsBlock, IsBlockTarget, IsFavorite, IsOnline, Lat, Lon, NeighborhoodID, NeighborhoodName, PlaceID, PlaceName, ProfileStatus, Status, Tags, UserID, UserName
+
+***
+
+**End Point URL**: /user/update/**Token**
+
+**Method* POST
+
+**Description** Update Profile
+
+**Variables**
+BirthDate="1981-01-07", Gender="1", Tags="Random,more,", Photo="http://anomo-sandbox.s3.amazonaws.com/Upload/crop_cau_male_5.png", CoverPhoto="http://anomo-sandbox.s3.amazonaws.com/Upload/conver_picture_bg.png", IntentIDs="1", Photo="crop_cau_male_5.png", AboutMe="something"
 Avatar, BirthDate, Distance, Email, FacebookID, Gender, IsBlock, IsBlockTarget, IsFavorite, IsOnline, Lat, Lon, NeighborhoodID, NeighborhoodName, PlaceID, PlaceName, ProfileStatus, Status, Tags, UserID, UserName
 
-**End Point URL**: /user/update/BYD2K3KM4PFB4CEU2HXY
-Update Profile
-BirthDate="1981-01-07", Gender="1", Tags="Random,more,", Photo="**End Point URL**: /http://anomo-sandbox.s3.amazonaws.com/Upload/crop_cau_male_5.png", CoverPhoto="**End Point URL**: /http://anomo-sandbox.s3.amazonaws.com/Upload/conver_picture_bg.png", IntentIDs="1", Photo="crop_cau_male_5.png", AboutMe="something"
-Avatar, BirthDate, Distance, Email, FacebookID, Gender, IsBlock, IsBlockTarget, IsFavorite, IsOnline, Lat, Lon, NeighborhoodID, NeighborhoodName, PlaceID, PlaceName, ProfileStatus, Status, Tags, UserID, UserName
+***
 
 **End Point URL**: /user/update_privacy/BYD2K3KM4PFB4CEU2HXY/34283
-Update Privacy Settings
+
+**Method** POST
+
+**Description** Update Privacy Settings
+
+**Variables**
 AllowSendGiftNotice="0", AllowRevealNotice="0", AllowChatNotice="0", AllowAnomotionNotice="0", AllowCommentActivityNotice="0", AllowLikeActivityNotice="0", AllowFollowNotice="0"
 
-**End Point URL**: /user/update_user_location/7YEVOARGMEKWND5B4F3W/34285/53.4630336/-113.4410239
-Update Location
+***
+
+**End Point URL**: /user/update_user_location/**Token**/**UserID**/**Lat**/**Lon**/
+
+**Method** POST
+
+**Description** Update Location
+
+**Variables**
 Cit="Edmonton", State="AB", Country="Canada"
