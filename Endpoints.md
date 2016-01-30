@@ -1,4 +1,4 @@
-Ok I'm adding some api endpoints in a really sloppy notation that i worked off in an email when i first started working on this. most of the queries are post requests. some are gets. you can figure it out probably. if you cant search the repositories for how i implemented it. i get lazy part way through and stop including response values. I also don't mention if there's nested arrays of values in this but those should be obvious once you get used to data.
+Ok I'm adding some api endpoints in a really sloppy notation that i worked off in an email when i first started working on this. most of the queries are post requests. some are gets. you can figure it out probably. if you cant search the repositories for how i implemented it. i get lazy part way through and stop including response values. I also don't mention if there's nested arrays of values in this but those should be obvious once you get used to data. Post methods have the fields as though they were in an html form for simple test copy/pasting.
 
 *note: version number is based on the build. v208 is the oldest that still works. These were all from v2 and probably outdated but the last list I had. Some of implementations in the code are way more detailed than these details.
 
@@ -22,7 +22,7 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Variables**:
 
- * Name="Content" -> Value="test"
+ * Name="Content"  Value="test"
 
 **Response Values** Avatar, BirthDate, CheckinStatus, Content, CreatedDate, FacebookID, ID, NeighbourhoodID, NeighbourhoodName, PlaceID, PlaceName, UserID, Username
 
@@ -112,8 +112,8 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Variables**: 
 
-* Name="Username" -> Value="TestUsername"
-* Name="Email" -> Value = "email@email.com"
+* Name="Username"  Value="TestUsername"
+* Name="Email"  Value = "email@email.com"
 
 ***
 
@@ -211,8 +211,8 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Variables**
 
- * Name="UserName" -> Value="username"
- * Name="Password" -> Value="md5_password"
+ * Name="UserName"  Value="username"
+ * Name="Password"  Value="md5_password"
 
 **Response Values**About, AllowAnomotionNotice, AllowChatNotice, AllowFollowNotice, AllowLikeActivityNotice, AllowRevealNotice, AllowSendGiftNotice, Avatar, BirthDate, Code, CoverPicture, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, ListIntent, ProfileStatus, Tags, Token, UserID, UserName
 
@@ -228,7 +228,7 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Variables**
 
- * Name="FacebookID" -> Value="FbID"
+ * Name="FacebookID"  Value="FbID"
  * Name="FbAccessToken" - > Value="CA_Token"
  * Name="Email" - > Value="email@email.com"
 
@@ -254,15 +254,15 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Variables**
 
- * Name="Email" -> Value="email@email.com"
- * Name="Password" -> Value="md5_password"
- * Name="UserName" -> Value="username"
- * Name="BirthDate" -> Value="1986-01-07"
- * Name="Gender" -> Value="1"
- * Name="Tags" -> Value="stuff"
- * Name="IntentIDs" -> Value="1,5"
- * Name="Photo" -> Value="crop_cau_male_5.png"
- * Name="FullPhoto" -> Value="cau_male_5.png"
+ * Name="Email"  Value="email@email.com"
+ * Name="Password"  Value="md5_password"
+ * Name="UserName"  Value="username"
+ * Name="BirthDate"  Value="1986-01-07"
+ * Name="Gender"  Value="1"
+ * Name="Tags"  Value="stuff"
+ * Name="IntentIDs"  Value="1,5"
+ * Name="Photo"  Value="crop_cau_male_5.png"
+ * Name="FullPhoto"  Value="cau_male_5.png"
 
 **Response Values** Avatar, BirthDate, code, Credits, Email, FacebookID, FbEmail, FullPhoto, Gender, IntentIDs, Photo, Token, UserID, UserName
 
@@ -278,11 +278,11 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Variables**
 
- * Name="Keyword" -> Value="username"
- * Name="IsSearchTag" -> Value="0"
- * Name="City" -> Value="Edmonton"
- * Name="State" -> Value="AB"
- * Name="Country" -> Value"Canada"
+ * Name="Keyword"  Value="username"
+ * Name="IsSearchTag"  Value="0"
+ * Name="City"  Value="Edmonton"
+ * Name="State"  Value="AB"
+ * Name="Country"  Value"Canada"
 
 **Response Values** Avatar, BirthDate, Distance, Email, FacebookID, Gender, IsBlock, IsBlockTarget, IsFavorite, IsOnline, Lat, Lon, NeighborhoodID, NeighborhoodName, PlaceID, PlaceName, ProfileStatus, Status, Tags, UserID, UserName
 
@@ -296,14 +296,14 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Variables**
 
- * Name="BirthDate" -> Value="1981-01-07"
- * Name="Gender" -> Value="1"
- * Name="Tags" -> Value="Random,more,"
- * Name="Photo" -> Value="crop_cau_male_5.png"
- * Name="CoverPhoto" -> "conver_picture_bg.png"
- * Name="IntentIDs" -> Value="1"
- * Name="FullPhoto" -> Value="cau_male_5.png"
- * Name="AboutMe" -> Value="something"
+ * Name="BirthDate"  Value="1981-01-07"
+ * Name="Gender"  Value="1"
+ * Name="Tags"  Value="Random,more,"
+ * Name="Photo"  Value="crop_cau_male_5.png"
+ * Name="CoverPhoto"  "conver_picture_bg.png"
+ * Name="IntentIDs"  Value="1"
+ * Name="FullPhoto"  Value="cau_male_5.png"
+ * Name="AboutMe"  Value="something"
 
 **Response Values** Avatar, BirthDate, Distance, Email, FacebookID, Gender, IsBlock, IsBlockTarget, IsFavorite, IsOnline, Lat, Lon, NeighborhoodID, NeighborhoodName, PlaceID, PlaceName, ProfileStatus, Status, Tags, UserID, UserName
 
@@ -317,13 +317,13 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Variables**
 
- * Name="AllowSendGiftNotice" -> Value="0"
- * Name="AllowRevealNotice" -> Value="0"
- * Name="AllowChatNotice" -> Value="0"
- * Name="AllowAnomotionNotice" -> Value="0"
- * Name="AllowCommentActivityNotice" -> Value="0"
- * Name="AllowLikeActivityNotice" -> Value="0"
- * Name="AllowFollowNotice" -> Value="0"
+ * Name="AllowSendGiftNotice"  Value="0"
+ * Name="AllowRevealNotice"  Value="0"
+ * Name="AllowChatNotice"  Value="0"
+ * Name="AllowAnomotionNotice"  Value="0"
+ * Name="AllowCommentActivityNotice"  Value="0"
+ * Name="AllowLikeActivityNotice"  Value="0"
+ * Name="AllowFollowNotice"  Value="0"
 
 ***
 
@@ -335,8 +335,8 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Variables**
 
- * Name="City" -> Value="Edmonton"
- * Name="State" -> Value ="AB"
- * Name="Country" -> Value="Canada"
+ * Name="City"  Value="Edmonton"
+ * Name="State"  Value ="AB"
+ * Name="Country"  Value="Canada"
 
 **Comments** You can set the Lan and Lon to just about anything you want as that only affects where you're listed when you come up in the user find search. What shows up in the client is the City value. So you can set your location right next to someone and change your city value to something like "Right Next To You" if you wanted.
