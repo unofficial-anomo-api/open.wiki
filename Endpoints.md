@@ -21,7 +21,7 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 **Description**: This is the Comment end point that allows you to comment.
 
 **Variables**:
-
+****
  *Name="Content" -> Value="test"
 
 **Response Values** Avatar, BirthDate, CheckinStatus, Content, CreatedDate, FacebookID, ID, NeighbourhoodID, NeighbourhoodName, PlaceID, PlaceName, UserID, Username
