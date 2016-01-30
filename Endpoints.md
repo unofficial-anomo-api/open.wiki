@@ -2,6 +2,8 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 *note: version number is based on the build. v208 is the oldest to currently still function.
 
+***
+
 **End Point URL**: /activity/close_announcement/<Token>/<Announcement ID>
 
 **Method**: GET
@@ -10,6 +12,8 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 
 **Response** Code=Ok
 
+***
+
 **End Point URL**:activity/comment/<Token>/<ActivityID>
 
 **Method**: POST
@@ -17,7 +21,9 @@ Ok I'm adding some api endpoints in a really sloppy notation that i worked off i
 **Description**: This is the Comment end point that allows you to comment.
 
 **Variables**: *** *Name="Content" -> Value="test"
-Avatar, BirthDate, CheckinStatus, Content, CreatedDate, FacebookID, ID, NeighbourhoodID, NeighbourhoodName, PlaceID, PlaceName, UserID, Username
+**Response Values** Avatar, BirthDate, CheckinStatus, Content, CreatedDate, FacebookID, ID, NeighbourhoodID, NeighbourhoodName, PlaceID, PlaceName, UserID, Username
+
+***
 
 **End Point URL**:activity/detail/BYD2K3KM4PFB4CEU2HXY/1266/27
 Activity Details - Picture
